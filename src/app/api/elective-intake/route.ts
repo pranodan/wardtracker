@@ -394,7 +394,6 @@ export async function POST(request: NextRequest) {
             }
         });
         const updatedRange = appendResponse.data.updates?.updatedRange;
-        console.info(`Elective intake appended to ${updatedRange || "an unknown range"}`);
 
         return NextResponse.json({
             success: true,
