@@ -387,7 +387,7 @@ export async function POST(request: NextRequest) {
 
         const appendResponse = await sheets.spreadsheets.values.append({
             spreadsheetId,
-            range: `'${sheetTitle}'!A:S`,
+            range: `'${sheetTitle}'!A:A`,
             valueInputOption: "USER_ENTERED",
             requestBody: {
                 values: [row]
