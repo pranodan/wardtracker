@@ -385,7 +385,7 @@ export async function POST(request: NextRequest) {
         const sheetTitle = getSheetTitle();
         const sheets = await getSheetsClient(["https://www.googleapis.com/auth/spreadsheets"]);
 
-        await sheets.spreadsheets.values.append({
+        const appendResponse = await sheets.spreadsheets.values.append({
             spreadsheetId,
             range: `'${sheetTitle}'!A:S`,
             valueInputOption: "USER_ENTERED",
@@ -393,10 +393,13 @@ export async function POST(request: NextRequest) {
                 values: [row]
             }
         });
+        const updatedRange = appendResponse.data.updates?.updatedRange;
+        console.info(`Elective intake appended to ${updatedRange || "an unknown range"}`);
 
         return NextResponse.json({
             success: true,
             timestamp,
+            updatedRange,
             patient: buildOptimisticPatient(payload, timestamp)
         });
     } catch (error) {

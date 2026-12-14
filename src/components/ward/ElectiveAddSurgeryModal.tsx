@@ -247,7 +247,12 @@ export default function ElectiveAddSurgeryModal({ open, onClose, onCreated }: El
                 throw new Error(data?.error || "Failed to append surgery");
             }
 
-            showToast("Surgery added to Form responses 1.", "success");
+            showToast(
+                data?.updatedRange
+                    ? `Surgery added to ${data.updatedRange}.`
+                    : "Surgery added to Form responses 1.",
+                "success"
+            );
             onCreated?.(data.patient as Patient);
             setForm(emptyForm);
             setExpandedSuggestions(null);
